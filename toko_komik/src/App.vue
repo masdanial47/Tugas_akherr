@@ -1,60 +1,102 @@
-
 <script setup>
+import { ref, computed, onMounted } from 'vue'
 import Navbar from './components/navbar.vue'
 
-const comics = [
-  {
-  id: 1,
-  title: 'One Piece',
-  genre: 'Petualangan',
-  price: 'Rp35.000',
-  image: 'https://i.pinimg.com/1200x/49/6e/a5/496ea51f94033194fd2dd53ce74b44bb.jpg'
-},
-  {
-    id: 2,
-    title: 'Naruto',
-    genre: 'Action',
-    price: 'Rp32.000',
-    image: 'https://i.pinimg.com/1200x/43/9d/88/439d8808563f82a7be5efadcc0e5a874.jpg'
-  },
-  {
-    id: 3,
-    title: 'Demon Slayer',
-    genre: 'Fantasy',
-    price: 'Rp38.000',
-    image: 'https://i.pinimg.com/736x/3d/c9/51/3dc951374e25f99dff8b924b36994fe0.jpg'
-  },
-  {
-    id: 4,
-    title: 'Jujutsu Kaisen',
-    genre: 'Action',
-    price: 'Rp35.000',
-    image: 'https://i.pinimg.com/736x/6f/37/e0/6f37e01602834ccc23eec714d32978b1.jpg'
+const API_URL = 'https://dns-komik-api.toko-komik-kalcer.workers.dev/api/comics'
+const DEFAULT_TAB = 'Populer'
+
+const comics = ref([])
+const isLoading = ref(true)
+const errorMessage = ref('')
+const searchQuery = ref('')
+const selectedGenre = ref(DEFAULT_TAB)
+
+onMounted(async () => {
+  try {
+    const response = await fetch(API_URL)
+    if (!response.ok) {
+      throw new Error(`Gagal memuat data (${response.status})`)
+    }
+    const data = await response.json()
+    comics.value = Array.isArray(data) ? data : []
+  } catch (error) {
+    errorMessage.value =
+      error instanceof Error ? error.message : 'Terjadi kesalahan saat mengambil data komik.'
+  } finally {
+    isLoading.value = false
   }
-]
+})
+
+const genres = computed(() => {
+  const uniqueGenres = [
+    ...new Set(comics.value.map((comic) => (comic.genre || '').trim()).filter(Boolean))
+  ]
+  return [DEFAULT_TAB, ...uniqueGenres]
+})
+
+const filteredComics = computed(() => {
+  const keyword = searchQuery.value.trim().toLowerCase()
+  const isDefaultHome = selectedGenre.value === DEFAULT_TAB && !keyword
+
+  return comics.value.filter((comic) => {
+    const cleanGenre = (comic.genre || '').trim()
+
+    if (isDefaultHome) {
+      return Number(comic.is_popular) === 1
+    }
+
+    const matchGenre =
+      selectedGenre.value === DEFAULT_TAB || cleanGenre === selectedGenre.value
+
+    const matchSearch =
+      !keyword ||
+      (comic.title || '').toLowerCase().includes(keyword) ||
+      cleanGenre.toLowerCase().includes(keyword)
+
+    return matchGenre && matchSearch
+  })
+})
 </script>
 
 <template>
   <Navbar />
 
   <main class="home">
-    <section class="welcome">
-      <h1>Selamat Datang di DNS Komik</h1>
-      <p>Temukan komik favoritmu di sini.</p>
-    </section>
-
     <section class="recommendations">
-      <div class="section-heading">
-        <div>
-          <h2>Rekomendasi Komik Terpopuler</h2>
-          <p>Pilihan komik terbaik untuk kamu!</p>
+      <div class="filter-bar">
+        <input
+          v-model="searchQuery"
+          type="text"
+          class="search-input"
+          placeholder="Cari judul atau genre komik..."
+        />
+
+        <div class="genre-list">
+          <button
+            v-for="genre in genres"
+            :key="genre"
+            type="button"
+            class="genre-btn"
+            :class="{ active: selectedGenre === genre }"
+            @click="selectedGenre = genre"
+          >
+            {{ genre }}
+          </button>
         </div>
       </div>
 
-      <div class="comic-grid">
+      <p v-if="isLoading" class="empty-state">
+        Memuat daftar komik dari database...
+      </p>
+
+      <p v-else-if="errorMessage" class="empty-state">
+        {{ errorMessage }}
+      </p>
+
+      <div v-else-if="filteredComics.length > 0" class="comic-grid">
         <article
           class="comic-card"
-          v-for="comic in comics"
+          v-for="comic in filteredComics"
           :key="comic.id"
         >
           <img :src="comic.image" :alt="comic.title" />
@@ -63,10 +105,14 @@ const comics = [
             <h3>{{ comic.title }}</h3>
             <p>{{ comic.genre }}</p>
             <strong>{{ comic.price }}</strong>
-            <button>Lihat Komik</button>
+            <button type="button">Lihat Komik</button>
           </div>
         </article>
       </div>
+
+      <p v-else class="empty-state">
+        Komik tidak ditemukan untuk pencarian atau genre tersebut.
+      </p>
     </section>
   </main>
 </template>
@@ -75,40 +121,60 @@ const comics = [
 .home {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 24px;
+  padding: 36px 24px 60px;
 }
 
-.welcome {
-  margin-bottom: 55px;
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.welcome h1 {
+.search-input {
+  flex: 1 1 260px;
+  max-width: 360px;
+  padding: 10px 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genre-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #444;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.genre-btn:hover {
+  border-color: var(--primary);
   color: var(--primary);
-  font-size: 34px;
-  margin-bottom: 12px;
 }
 
-.welcome p {
-  color: #666;
-}
-
-.section-heading {
-  margin-bottom: 25px;
-}
-
-.section-heading h2 {
-  font-size: 26px;
-  margin-bottom: 8px;
-}
-
-.section-heading p {
-  color: #777;
+.genre-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
 }
 
 .comic-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
 }
 
 .comic-card {
@@ -124,8 +190,11 @@ const comics = [
 }
 
 .comic-card img {
-  width: 100%;
-  height: 260px;
+  width: 78%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  margin: 16px auto 0;
+  border-radius: 6px;
   object-fit: cover;
   display: block;
 }
@@ -159,6 +228,11 @@ const comics = [
   border-radius: 7px;
 }
 
+.empty-state {
+  color: #777;
+  padding: 24px 0;
+}
+
 @media (max-width: 768px) {
   .comic-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -166,11 +240,8 @@ const comics = [
   }
 
   .comic-card img {
-    height: 210px;
-  }
-
-  .welcome h1 {
-    font-size: 26px;
+    width: 85%;
+    height: auto;
   }
 }
 </style>

@@ -1,0 +1,12 @@
+{
+  "name": "dns-komik-api", //database_name: Harus "dns-komik-db" agar sesuai dengan database D1 yang terdaftar di akun Cloudflare kamu
+  "main": "worker.js", //main: Menunjuk ke "worker.js" di folder utama toko_komik
+  "compatibility_date": "2026-12-08",
+  "d1_databases": [
+    {
+      "binding": "Toko_komik", //Kalau kamu pakai "Toko_komik", maka di dalam worker.js database-nya dipanggil lewat env.Toko_komik (kalau mau lebih simpel, bisa juga diganti "DB" lalu di worker.js pakai env.DB)
+      "database_name": "dns-komik-db", //database_name: Harus "dns-komik-db" agar sesuai dengan database D1 yang terdaftar di akun Cloudflare kamu.
+      "database_id": "b40b112f-335f-4c52-be97-b22ba72875cc"
+    }
+  ]
+}
