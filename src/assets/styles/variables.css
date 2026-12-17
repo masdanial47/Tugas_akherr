@@ -1,0 +1,9 @@
+:root {
+  font-family: Arial, sans-serif;
+
+  --primary: #7138d8;
+  --primary-dark: #5425ad;
+  --background: #f8f6fc;
+  --text: #252033;
+  --white: #ffffff;
+}
