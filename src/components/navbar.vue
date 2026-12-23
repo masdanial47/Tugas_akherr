@@ -51,6 +51,13 @@ const emit = defineEmits(['change-section', 'open-cart'])
         >
           Rekomendasi
         </a>
+        <a
+          href="#komentar"
+          :class="{ active: activeSection === 'komentar' }"
+          @click.prevent="emit('change-section', 'komentar')"
+        >
+          Komentar
+        </a>
       </div>
 
       <div class="nav-actions">

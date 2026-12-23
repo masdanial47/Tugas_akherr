@@ -1,9 +1,38 @@
-:root {
-  font-family: Arial, sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  --primary: #7138d8;
-  --primary-dark: #5425ad;
-  --background: #f8f6fc;
-  --text: #252033;
-  --white: #ffffff;
+html,
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display, 'Space Grotesk', 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
 }
