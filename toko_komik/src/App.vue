@@ -983,55 +983,52 @@ const recommendedComics = computed(() => {
             type="text"
             class="shipping-input"
             placeholder="Nama penerima"
+            required
           />
           <input
             v-model="shippingForm.no_telepon"
             type="tel"
             class="shipping-input"
-            placeholder="No. telepon"
+            placeholder="No. telepon / WhatsApp"
+            required
           />
           <input
             v-model="shippingForm.provinsi"
             type="text"
             class="shipping-input"
             placeholder="Provinsi"
+            required
           />
           <input
             v-model="shippingForm.kabupaten_kota"
             type="text"
             class="shipping-input"
             placeholder="Kabupaten / Kota"
+            required
           />
           <input
             v-model="shippingForm.desa"
             type="text"
             class="shipping-input"
             placeholder="Desa / Kelurahan"
+            required
           />
           <textarea
             v-model="shippingForm.alamat_lengkap"
-            rows="2"
+            rows="3"
             class="shipping-input"
-            placeholder="Alamat lengkap"
+            placeholder="Alamat lengkap (jalan, RT/RW, patokan)"
+            required
           />
 
           <p v-if="orderErrorMsg" class="order-error">{{ orderErrorMsg }}</p>
 
           <div class="cart-modal-footer">
-            <button
-              type="button"
-              class="btn-secondary"
-              :disabled="isSubmittingOrder"
-              @click="checkoutStep = 'cart'"
-            >
+            <button type="button" class="btn-secondary" @click="checkoutStep = 'cart'">
               Kembali
             </button>
-            <button
-              type="submit"
-              class="btn-primary"
-              :disabled="isSubmittingOrder"
-            >
-              {{ isSubmittingOrder ? 'Mengirim...' : `Kirim Pesanan (Rp${cartTotal.toLocaleString('id-ID')})` }}
+            <button type="submit" class="btn-primary" :disabled="isSubmittingOrder">
+              {{ isSubmittingOrder ? 'Mengirim...' : 'Kirim Pesanan' }}
             </button>
           </div>
         </form>
@@ -1040,17 +1037,46 @@ const recommendedComics = computed(() => {
   </div>
 </template>
 
-<style scoped>
-.dark-page {
+<style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
-  background: #121316;
-  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #0b0d13;
+  color: #f4f6fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.dark-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0b0d13;
+}
+
+.dark-page :is(header, nav, .navbar, .nav, .top-nav) {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .home {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 20px 24px 64px;
+  padding: 16px;
+  overflow-x: hidden;
 }
 
 .top-utility {
@@ -1064,53 +1090,70 @@ const recommendedComics = computed(() => {
 
 .account-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px;
-  background: #1a1c22;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-input,
+.shipping-input,
+.sort-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #151924;
+  color: #f4f6fb;
+  border: 1px solid #2b3246;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+
+.top-utility .search-input {
+  flex: 1 1 240px;
+  max-width: 380px;
+}
+
+.logout-btn,
+.tab-btn,
+.buy-btn,
+.btn-primary,
+.btn-secondary,
+.qty-btn,
+.del-btn,
+.cart-close,
+.star-btn {
+  cursor: pointer;
+  border: none;
   border-radius: 8px;
-  font-size: 13px;
-  color: #e5e7eb;
+  font-weight: 600;
 }
 
 .logout-btn {
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  background: #242730;
-  color: #ffffff;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.search-input {
-  min-width: 240px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  background: #1a1c22;
-  color: #ffffff;
-  font-size: 13px;
-}
-
-.search-input::placeholder {
-  color: #9ca3af;
+  background: #202638;
+  color: #e6ebf5;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .hero-banner {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 320px;
   border-radius: 16px;
   overflow: hidden;
-  min-height: 390px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #181a20;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
+  background: #141824;
 }
 
 .hero-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 390px;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
@@ -1118,96 +1161,67 @@ const recommendedComics = computed(() => {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(18, 19, 22, 0.96) 0%,
-    rgba(18, 19, 22, 0.75) 48%,
-    rgba(18, 19, 22, 0.15) 100%
-  );
+  background: linear-gradient(90deg, rgba(11, 13, 19, 0.92) 0%, rgba(11, 13, 19, 0.55) 60%, rgba(11, 13, 19, 0.25) 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 560px;
-  padding: 40px 64px;
-  margin-top: -390px;
-  min-height: 390px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  max-width: 640px;
+  padding: 28px;
 }
 
 .hero-badges {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.badge {
+.badge,
+.badge-secondary,
+.type-tag,
+.price-tag,
+.comment-comic-tag,
+.rec-badge {
+  display: inline-block;
   padding: 4px 10px;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.badge-secondary {
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: #242b40;
+  color: #f4f6fb;
 }
 
 .hero-content h1 {
-  font-size: 32px;
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
   line-height: 1.15;
-  font-weight: 800;
-  margin: 0 0 12px;
+  overflow-wrap: anywhere;
 }
 
 .hero-synopsis {
-  font-size: 14px;
-  line-height: 1.55;
-  color: #d1d5db;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
+  color: #d3d9e8;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .hero-actions {
   display: flex;
-  gap: 12px;
-}
-
-.btn-primary,
-.btn-secondary {
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .btn-primary {
-  background: #4f46e5;
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background: #4338ca;
-}
-
-.btn-primary:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  background: #6d4aff;
+  color: #fff;
+  padding: 10px 16px;
 }
 
 .btn-secondary {
   background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 16px;
 }
 
 .slider-arrow {
@@ -1215,36 +1229,27 @@ const recommendedComics = computed(() => {
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(18, 19, 22, 0.65);
-  color: #ffffff;
-  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(11, 13, 19, 0.7);
+  color: #fff;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease;
-}
-
-.slider-arrow:hover {
-  background: #4f46e5;
 }
 
 .slider-arrow.prev {
-  left: 14px;
+  left: 12px;
 }
 
 .slider-arrow.next {
-  right: 14px;
+  right: 12px;
 }
 
 .slider-dots {
   position: absolute;
-  bottom: 16px;
   left: 50%;
+  bottom: 12px;
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
@@ -1254,17 +1259,22 @@ const recommendedComics = computed(() => {
 .dot-btn {
   width: 9px;
   height: 9px;
+  padding: 0;
   border-radius: 999px;
   border: none;
   background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
-  padding: 0;
-  transition: width 0.25s ease, background 0.25s ease;
 }
 
 .dot-btn.active {
-  width: 24px;
-  background: #4f46e5;
+  width: 22px;
+  background: #6d4aff;
+}
+
+.trending-section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .trending-header {
@@ -1272,104 +1282,68 @@ const recommendedComics = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.trending-header h2 {
-  font-size: 22px;
-  font-weight: 700;
+.trending-header h2,
+.section-subtitle {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .section-subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: #9ca3af;
-}
-
-.sort-select {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #1a1c22;
-  color: #ffffff;
-  font-size: 13px;
+  color: #a6b0c6;
+  font-size: 0.9rem;
+  margin-top: 4px;
 }
 
 .tab-group {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  max-width: 100%;
 }
 
 .tab-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: #9ca3af;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  background: #171c2a;
+  color: #c5cde0;
+  padding: 7px 12px;
+  font-size: 0.85rem;
 }
 
 .tab-btn.active {
-  background: #4f46e5;
-  color: #ffffff;
+  background: #6d4aff;
+  color: #fff;
 }
 
 .trending-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  width: 100%;
 }
 
 .trending-card {
   position: relative;
-  aspect-ratio: 2 / 3;
+  min-width: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #181a20;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.trending-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(79, 70, 229, 0.6);
-}
-
-.rec-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 3;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
+  background: #151924;
+  aspect-ratio: 3 / 4.4;
 }
 
 .trending-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
   display: block;
 }
 
 .card-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.28) 62%,
-    transparent 100%
-  );
+  background: linear-gradient(180deg, transparent 40%, rgba(11, 13, 19, 0.95) 100%);
 }
 
 .card-body {
@@ -1378,169 +1352,111 @@ const recommendedComics = computed(() => {
   right: 0;
   bottom: 0;
   z-index: 2;
-  padding: 12px 12px;
+  padding: 10px;
 }
 
 .card-body h3 {
-  font-size: 14px;
-  font-weight: 700;
   margin: 0 0 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .card-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  flex-wrap: wrap;
-}
-
-.type-tag,
-.price-tag {
-  font-size: 10px;
-  padding: 3px 7px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #f3f4f6;
-  white-space: nowrap;
 }
 
 .buy-btn {
-  margin-left: auto;
-  padding: 6px 12px;
-  border-radius: 7px;
-  border: none;
-  background: #6d28d9;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, transform 0.1s ease;
-}
-
-.buy-btn:hover {
-  background: #5b21b6;
-}
-
-.buy-btn:active {
-  transform: scale(0.95);
+  background: #6d4aff;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.76rem;
 }
 
 .buy-btn.added {
-  background: #16a34a;
+  background: #1b8f5a;
 }
 
-/* Komentar & Rating */
-.comment-summary-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.rec-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  background: #6d4aff;
 }
 
-.rating-summary-box {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: #1a1c22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 12px;
-}
-
-.rating-summary-box strong {
-  color: #fbbf24;
-  font-size: 14px;
-}
-
-.comment-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  border-radius: 14px;
-  background: #1a1c22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 24px;
-}
-
-.comment-form-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-group label {
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-.star-picker {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 38px;
-}
-
-.star-btn {
-  background: transparent;
-  border: none;
-  color: #4b5563;
-  font-size: 22px;
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-}
-
-.star-btn.active {
-  color: #fbbf24;
-}
-
-.star-label {
-  margin-left: 6px;
-  font-size: 13px;
-  color: #d1d5db;
-}
-
+.comment-summary-bar,
 .comment-list-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin: 18px 0 12px;
 }
 
-.comment-list-header h3 {
-  margin: 0;
-  font-size: 18px;
+.rating-summary-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #151924;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.comment-form,
+.comment-card {
+  background: #151924;
+  border: 1px solid #252c3e;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.comment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.star-btn {
+  background: #202638;
+  color: #8892ab;
+  padding: 6px 10px;
+}
+
+.star-btn.active {
+  color: #ffc83d;
 }
 
 .comment-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.comment-card {
-  padding: 16px;
-  border-radius: 12px;
-  background: #1a1c22;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 10px;
 }
 
 .comment-card-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
@@ -1552,35 +1468,15 @@ const recommendedComics = computed(() => {
   gap: 8px;
 }
 
-.comment-comic-tag {
-  font-size: 11px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(109, 40, 217, 0.25);
-  color: #c4b5fd;
-}
-
-.comment-stars {
-  color: #fbbf24;
-  font-size: 14px;
-}
-
-.comment-stars span {
-  color: #9ca3af;
-  font-size: 12px;
-  margin-left: 4px;
-}
-
 .comment-body {
   margin: 10px 0 6px;
-  font-size: 14px;
-  color: #e5e7eb;
-  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.comment-date {
-  font-size: 11px;
-  color: #6b7280;
+.comment-date,
+.empty-state {
+  color: #9ba5bc;
+  font-size: 0.85rem;
 }
 
 .cart-backdrop {
@@ -1591,142 +1487,61 @@ const recommendedComics = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
 }
 
 .cart-modal {
   width: 100%;
-  max-width: 460px;
-  background: #1a1c22;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #141925;
+  border: 1px solid #2b3348;
   border-radius: 14px;
-  padding: 20px;
-  color: #ffffff;
+  padding: 18px;
 }
 
-.cart-modal-header {
+.cart-modal-header,
+.cart-row,
+.cart-modal-footer,
+.cart-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.cart-modal-header h3 {
-  margin: 0;
-  font-size: 17px;
-}
-
-.cart-close {
-  background: transparent;
-  border: none;
-  color: #9ca3af;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.cart-empty {
-  color: #9ca3af;
-  font-size: 13px;
-  padding: 18px 0;
-}
-
-.cart-items {
-  display: flex;
-  flex-direction: column;
   gap: 10px;
-  max-height: 280px;
-  overflow-y: auto;
-  margin-bottom: 14px;
 }
 
 .cart-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #121316;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  padding: 8px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid #22293b;
 }
 
 .cart-thumb {
-  width: 42px;
-  height: 58px;
+  width: 48px;
+  height: 64px;
   object-fit: cover;
   border-radius: 6px;
 }
 
 .cart-row-info {
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
-}
-
-.cart-row-title {
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cart-row-price {
-  font-size: 12px;
-  color: #a78bfa;
 }
 
 .cart-row-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .qty-btn,
-.del-btn {
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.qty-btn {
-  width: 24px;
-  height: 24px;
-  background: #272a34;
-  color: #ffffff;
-}
-
-.qty-num {
-  min-width: 18px;
-  text-align: center;
-  font-size: 12px;
-}
-
-.del-btn {
-  padding: 4px 8px;
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-}
-
-.cart-modal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 14px;
-}
-
-.cart-total {
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-.cart-total strong {
-  font-size: 16px;
-  color: #ffffff;
+.del-btn,
+.cart-close {
+  background: #232a3e;
+  color: #fff;
+  padding: 6px 10px;
 }
 
 .shipping-form {
@@ -1735,57 +1550,41 @@ const recommendedComics = computed(() => {
   gap: 10px;
 }
 
-.shipping-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #121316;
-  color: #ffffff;
-  font-size: 13px;
+.cart-modal-footer {
+  flex-wrap: wrap;
+  margin-top: 14px;
 }
 
 .order-success {
-  color: #86efac;
-  background: rgba(22, 163, 74, 0.16);
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 12px;
-  margin-bottom: 10px;
+  color: #4ce09b;
+  margin: 8px 0;
 }
 
 .order-error {
-  color: #fca5a5;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 12px;
-}
-
-.empty-state {
-  color: #9ca3af;
-  text-align: center;
-  padding: 40px 0;
-}
-
-@media (max-width: 1024px) {
-  .trending-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .comment-form-grid {
-    grid-template-columns: 1fr;
-  }
+  color: #ff6b7a;
+  margin: 8px 0;
 }
 
 @media (max-width: 640px) {
-  .trending-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .home {
+    padding: 12px;
   }
+
+  .hero-banner {
+    min-height: 260px;
+  }
+
   .hero-content {
-    padding: 24px 20px;
+    padding: 18px 44px 42px 18px;
+  }
+
+  .trending-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .top-utility .search-input {
+    max-width: 100%;
   }
 }
 </style>
