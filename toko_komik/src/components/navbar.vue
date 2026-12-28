@@ -25,7 +25,6 @@ const emit = defineEmits(['change-section', 'open-cart'])
           src="/logo.png"
           alt="Danskomik"
           class="logo-img"
-          style="height: 120px; width: auto; max-height: 120px; object-fit: contain; display: block;"
         />
       </a>
 
@@ -75,21 +74,29 @@ const emit = defineEmits(['change-section', 'open-cart'])
 
 <style scoped>
 .navbar {
+  width: 100%;
+  max-width: 100%;
   background: #14161b;
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
 }
 
 .container {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .navbar-content {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
 }
 
 .logo {
@@ -100,9 +107,9 @@ const emit = defineEmits(['change-section', 'open-cart'])
 }
 
 .logo-img {
-  height: 44px;
+  height: 52px;
   width: auto;
-  max-height: 44px;
+  max-width: 160px;
   border-radius: 8px;
   object-fit: contain;
   display: block;
@@ -110,16 +117,18 @@ const emit = defineEmits(['change-section', 'open-cart'])
 
 .nav-menu {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
-  margin-left: auto;
+  gap: 8px 18px;
+  min-width: 0;
 }
 
 .nav-menu a {
   color: #d1d5db;
-  font-size: 25px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -130,21 +139,69 @@ const emit = defineEmits(['change-section', 'open-cart'])
 }
 
 .nav-actions {
-  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .cart-button {
   background: #6d28d9;
   color: #ffffff;
-  padding: 15px 25px;
+  padding: 9px 14px;
   border: none;
   border-radius: 8px;
-  font-size: 19px;
+  font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .cart-button:hover {
   background: #5b21b6;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .navbar-content {
+    gap: 10px;
+  }
+
+  .logo-img {
+    height: 40px;
+    max-width: 124px;
+  }
+
+  .cart-button {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-menu a {
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-menu a.active {
+    background: #6d28d9;
+  }
 }
 </style>
