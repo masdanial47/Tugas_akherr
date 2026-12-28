@@ -203,5 +203,22 @@ const emit = defineEmits(['change-section', 'open-cart'])
   .nav-menu a.active {
     background: #6d28d9;
   }
+  .logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  max-width: 140px;
+}
+
+.logo-img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  max-height: 44px;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+}
 }
 </style>
