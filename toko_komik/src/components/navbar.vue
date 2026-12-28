@@ -16,17 +16,29 @@ const emit = defineEmits(['change-section', 'open-cart'])
 <template>
   <nav class="navbar">
     <div class="container navbar-content">
-      <a
-        href="#beranda"
-        class="logo"
-        @click.prevent="emit('change-section', 'beranda')"
-      >
-        <img
-          src="/logo.png"
-          alt="Danskomik"
-          class="logo-img"
-        />
-      </a>
+      <div class="nav-top">
+        <a
+          href="#beranda"
+          class="logo"
+          @click.prevent="emit('change-section', 'beranda')"
+        >
+          <img
+            src="/logo.png"
+            alt="Danskomik"
+            class="logo-img"
+          />
+        </a>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="cart-button"
+            @click="emit('open-cart')"
+          >
+            🛒 Keranjang<span v-if="cartCount > 0"> ({{ cartCount }})</span>
+          </button>
+        </div>
+      </div>
 
       <div class="nav-menu">
         <a
@@ -57,16 +69,6 @@ const emit = defineEmits(['change-section', 'open-cart'])
         >
           Komentar
         </a>
-      </div>
-
-      <div class="nav-actions">
-        <button
-          type="button"
-          class="cart-button"
-          @click="emit('open-cart')"
-        >
-          🛒 Keranjang<span v-if="cartCount > 0"> ({{ cartCount }})</span>
-        </button>
       </div>
     </div>
   </nav>
@@ -99,17 +101,27 @@ const emit = defineEmits(['change-section', 'open-cart'])
   min-width: 0;
 }
 
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .logo {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .logo-img {
-  height: 52px;
+  height: 44px;
   width: auto;
-  max-width: 160px;
+  max-width: 150px;
   border-radius: 8px;
   object-fit: contain;
   display: block;
@@ -166,12 +178,18 @@ const emit = defineEmits(['change-section', 'open-cart'])
   }
 
   .navbar-content {
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
   }
 
+  .nav-top {
+    width: 100%;
+  }
+
   .logo-img {
-    height: 40px;
-    max-width: 124px;
+    height: 36px;
+    max-width: 132px;
   }
 
   .cart-button {
@@ -203,22 +221,5 @@ const emit = defineEmits(['change-section', 'open-cart'])
   .nav-menu a.active {
     background: #6d28d9;
   }
-  .logo {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  flex-shrink: 0;
-  max-width: 140px;
-}
-
-.logo-img {
-  width: 100%;
-  max-width: 130px;
-  height: auto;
-  max-height: 44px;
-  border-radius: 8px;
-  object-fit: contain;
-  display: block;
-}
 }
 </style>

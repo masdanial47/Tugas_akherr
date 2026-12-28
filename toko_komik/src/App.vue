@@ -1052,7 +1052,7 @@ body,
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #0b0d13;
   color: #f4f6fb;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -1062,15 +1062,22 @@ body,
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #0b0d13;
 }
 
-.dark-page :is(header, nav, .navbar, .nav, .top-nav) {
+/* Jangan pakai overflow-x: hidden di nav/navbar agar horizontal scroll menu HP tetap jalan */
+.dark-page :is(header, .top-nav) {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.dark-page :is(nav, .navbar, .nav) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .dark-page img,
@@ -1086,7 +1093,7 @@ nav img {
   max-width: 1280px;
   margin: 0 auto;
   padding: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .top-utility {
@@ -1178,7 +1185,7 @@ nav img {
   position: relative;
   z-index: 2;
   max-width: 640px;
-  padding: 28px;
+  padding: 28px 56px;
 }
 
 .hero-badges {
@@ -1243,7 +1250,7 @@ nav img {
   height: 36px;
   border-radius: 999px;
   border: none;
-  background: rgba(11, 13, 19, 0.7);
+  background: rgba(11, 13, 19, 0.75);
   color: #fff;
   cursor: pointer;
 }
@@ -1284,7 +1291,7 @@ nav img {
 .trending-section {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .trending-header {
@@ -1607,7 +1614,8 @@ nav img {
   .navbar img,
   header img,
   nav img {
-    max-width: 150px;
+    max-width: 132px;
+    max-height: 36px;
     width: auto;
     height: auto;
   }
@@ -1617,7 +1625,23 @@ nav img {
   }
 
   .hero-content {
-    padding: 18px 44px 42px 18px;
+    padding: 18px 18px 54px 18px;
+  }
+
+  .slider-arrow {
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    width: 30px;
+    height: 30px;
+  }
+
+  .slider-arrow.prev {
+    left: 12px;
+  }
+
+  .slider-arrow.next {
+    right: 12px;
   }
 
   .trending-grid {
