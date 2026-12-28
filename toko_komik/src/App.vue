@@ -642,7 +642,8 @@ const recommendedComics = computed(() => {
 
           <section class="trending-section">
             <div class="trending-header">
-              <h2>Tendencias</h2>
+              <h2>pilihan komik
+              </h2>
 
               <div class="tab-group">
                 <button
